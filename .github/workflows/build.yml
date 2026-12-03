@@ -1,0 +1,30 @@
+name: Build Geode Mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - '**'
+
+jobs:
+  build:
+    # El mod solo declara Windows en mod.json, asi que solo se compila para Windows.
+    name: Windows
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the mod
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          # 'latest' = ultima version estable del SDK (la que corresponde a Geode 6.x).
+          # Pon 'nightly' solo si la estable todavia no llega a la version que usas.
+          sdk: latest
+
+      - name: Subir el .geode
+        uses: actions/upload-artifact@v4
+        with:
+          name: fp-counter
+          path: ${{ steps.build.outputs.build-output }}
